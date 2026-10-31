@@ -118,7 +118,7 @@ import {
 import { openDb, type TelemetryDb } from "./telemetry/db";
 import { bootstrap } from "./telemetry/schema";
 import { markChangeMerged } from "./telemetry/write";
-import { mountApp } from "./tui/mount";
+import { loadMountApp } from "./tui/load-mount";
 import { startUi, type Ui } from "./tui/start";
 import { toStoreEvent, type StoreEvent } from "./tui/store";
 import { createEventTransport, type Phase } from "./tui/transport";
@@ -578,7 +578,9 @@ function resolveTaskContext(
  */
 async function defaultRunLive(args: RunLiveArgs): Promise<RunLoopResult> {
   // T-008: mount Ink + emit=dispatch + sessionId→taskId + logs arquivo-only.
-  const ui = startUi({ flags: args.flags, mount: mountApp });
+  const mount =
+    args.flags.tui && process.stdout.isTTY ? await loadMountApp() : undefined;
+  const ui = startUi({ flags: args.flags, mount });
   try {
     return await runLiveWithUi(args, ui);
   } finally {
