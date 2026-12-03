@@ -44,6 +44,8 @@ execFileSync(
     // (src/open/launch.ts, `isBundled`) — sob Node, essa pasta é a do npm.
     "--define",
     "__LOOPY_BUNDLED__=true",
+    "--define",
+    'process.env.NODE_ENV="production"',
     "--outfile",
     outfile,
   ],
